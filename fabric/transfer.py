@@ -233,7 +233,7 @@ class Transfer:
         if not local:
             raise ValueError("Local path must not be empty!")
 
-        is_file_like = hasattr(local, "write") and callable(local.write)
+        is_file_like = hasattr(local, "read") and callable(local.read)
 
         # Massage remote path
         orig_remote = remote

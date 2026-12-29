@@ -275,6 +275,16 @@ class Transfer_:
             def remote_path_from_local_StringIO(self, sftp_objs):
                 self._put_from_stringio(sftp_objs)
 
+            def uploads_a_read_only_stream(self, sftp_objs):
+                transfer, client = sftp_objs
+                source = Mock(spec=["read", "seek", "tell"])
+                source.tell.return_value = 17
+                transfer.put(source, remote="file")
+                client.putfo.assert_called_once_with(
+                    remotepath="/remote/file", fl=source
+                )
+                assert source.seek.call_args_list == [call(0), call(17)]
+
             def local_FLOs_are_rewound_before_putting(self, transfer):
                 fd = Mock()
                 fd.tell.return_value = 17
